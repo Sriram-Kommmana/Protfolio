@@ -24,8 +24,11 @@ function App() {
   return (
     <ReactLenis root >
 
-      <div className='bg-black cursor-none'>
-        <div style={{ width: '100%', height: '100vh', position: 'fixed' }}>
+      <div className='absolute sticky z-50 top-0'>
+        <Navbar />         
+      </div>
+      <div className="relative min-h-screen bg-black cursor-none overflow-x-hidden">
+        <div style={{ width: '100%', height: '100%', position: 'fixed', }} className='particles-background'>
           <Particles
             particleColors={['#ffffff', '#ffffff']}
             particleCount={500}
@@ -37,10 +40,8 @@ function App() {
             disableRotation={false}
           />
         </div>
-        <div className='relative'>
-          <div className='sticky top-0 z-50'>
-            <Navbar />
-          </div>
+        
+        <div className='relative z-10'>
           <Hello  />
           <Skills />
         </div>
