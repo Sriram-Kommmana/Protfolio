@@ -6,11 +6,13 @@ import Particles from './blocks/Backgrounds/Particles/Particles';
 import Navbar from './components/Navbar';
 import Hello from './components/Hello';
 import Skills from './components/Skills';
+import HelloMobile from './components/HelloMobile';
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import { ReactLenis } from 'lenis/react'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -21,10 +23,15 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <ReactLenis root >
-
-      <div className='absolute sticky z-50 top-0'>
+      <div className='sticky z-50 top-0'>
         <Navbar />         
       </div>
       <div className="relative min-h-screen bg-black cursor-none overflow-x-hidden">
@@ -42,7 +49,7 @@ function App() {
         </div>
         
         <div className='relative z-10'>
-          <Hello  />
+          {isDesktop ? <Hello /> : <HelloMobile />}
           <Skills />
         </div>
         <AnimatePresence mode='wait'>
